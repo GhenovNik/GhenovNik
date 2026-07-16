@@ -105,7 +105,12 @@ def build(p):
     for i, c in enumerate([p['bgg1'], p['bgg2'], p['bgg3']], 1):
         A(f'<radialGradient id="bgGlow{i}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{c}" stop-opacity="{p["bggo"]}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
     A(f'<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="{p["glasso"]}"/><stop offset=".4" stop-color="#FFF" stop-opacity="0"/></linearGradient>')
-    A('<filter id="tinyGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+    A(f'<linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p["a2"]}" stop-opacity="0"/><stop offset="0.5" stop-color="{p["a2"]}" stop-opacity="0.20"/><stop offset="1" stop-color="{p["a2"]}" stop-opacity="0"/></linearGradient>')
+    for nm, c in [("blobViolet", p["a1"]), ("blobCyan", p["a2"]), ("blobEmerald", p["a3"])]:
+        A(f'<radialGradient id="{nm}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{c}" stop-opacity="{p["bggo"]}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
+    A(f'<linearGradient id="borderShimmer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{p["a1"]}"/><stop offset="0.5" stop-color="{p["a2"]}"/><stop offset="1" stop-color="{p["a3"]}"/></linearGradient>')
+    A('<filter id="blurLg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>')
+    A('<filter id="tinyGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="0.7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
     A('<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>')
     A(f'<clipPath id="canvas"><rect width="{W}" height="{H}" rx="24"/></clipPath>')
 
@@ -132,23 +137,26 @@ def build(p):
 
     A(f'<g clip-path="url(#canvas)">')
     A(f'<rect width="{W}" height="{H}" fill="{p["bg"]}"/>')
-    A(f'''<circle cx="200" cy="120" r="330" fill="url(#bgGlow1)"><animateTransform attributeName="transform" type="translate" values="0 0;60 40;0 0" dur="18s" repeatCount="indefinite"/></circle>
-    <circle cx="980" cy="520" r="360" fill="url(#bgGlow2)"><animateTransform attributeName="transform" type="translate" values="0 0;-70 -50;0 0" dur="22s" repeatCount="indefinite"/></circle>
-    <circle cx="740" cy="60" r="250" fill="url(#bgGlow3)"><animateTransform attributeName="transform" type="translate" values="0 0;-40 60;0 0" dur="26s" repeatCount="indefinite"/></circle>''')
+    A(f'''<g filter="url(#blurLg)">
+    <circle cx="255" cy="220" r="150" fill="url(#blobViolet)" opacity="0.9"><animate attributeName="opacity" values="0.7;1;0.7" dur="9s" repeatCount="indefinite"/></circle>
+    <circle cx="800" cy="150" r="170" fill="url(#blobCyan)" opacity="0.85"><animate attributeName="opacity" values="1;0.65;1" dur="11s" repeatCount="indefinite"/></circle>
+    <circle cx="990" cy="480" r="160" fill="url(#blobEmerald)" opacity="0.8"><animate attributeName="opacity" values="0.6;0.95;0.6" dur="13s" repeatCount="indefinite"/></circle>
+    <circle cx="140" cy="510" r="130" fill="url(#blobCyan)" opacity="0.8"><animate attributeName="opacity" values="0.85;0.55;0.85" dur="10s" repeatCount="indefinite"/></circle></g>''')
     A(f'<rect width="{W}" height="{H}" filter="url(#noise)" opacity="{p["noiseo"]}"/>')
-    A(f'<rect x="0" y="-90" width="{W}" height="90" fill="url(#glass)" opacity="{p["scano"]}"><animate attributeName="y" values="-90;{H}" dur="8s" repeatCount="indefinite"/></rect>')
     random.seed(7)
-    for i in range(12):
-        cx, cy = random.randint(40, W-40), random.randint(40, H-40)
-        r = random.choice([1, 1.2, 1.6]); dur = random.randint(9, 20); dy = random.randint(18, 48)
-        col = [p['a1'], p['a2'], p['a3']][i % 3]
-        A(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}" opacity=".3"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{dy};0 0" dur="{dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.45;.1" dur="{dur}s" repeatCount="indefinite"/></circle>')
+    A(f'<g fill="{p["text"]}">')
+    for i in range(10):
+        cx = random.randint(80, W-80); cy = random.randint(520, 600)
+        r = random.choice([1.1, 1.3, 1.5]); dur = random.randint(10, 16)
+        dx = random.randint(-12, 12); dy = random.randint(380, 500)
+        A(f'<circle cx="{cx}" cy="{cy}" r="{r}" opacity="0.45"><animateTransform attributeName="transform" type="translate" values="0 0;{dx} -{dy}" dur="{dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.55;0" dur="{dur}s" repeatCount="indefinite"/></circle>')
+    A('</g>')
 
     # LEFT: boot-log
     A(f'<rect x="{LX}" y="{LY}" width="{LW}" height="{LH}" rx="18" fill="{p["panel"]}" stroke="{p["border"]}"/>')
     titlebar(A, p, LX, LY, LW, "ghenov@agent-007: ~ — zsh")
     A('<g clip-path="url(#leftClip)">')
-    A(f'<rect x="{LX}" y="{LY+40}" width="{LW}" height="2.5" fill="{p["a2"]}" opacity=".18"><animate attributeName="y" values="{LY+42};{LY+LH-4}" dur="5s" repeatCount="indefinite"/></rect>')
+    A(f'<rect x="{LX}" width="{LW}" height="46" fill="url(#scanGrad)" opacity="0.6"><animate attributeName="y" values="{LY+2};{LY+LH-48};{LY+2}" dur="5s" repeatCount="indefinite"/></rect>')
     bx = LX + 30
     by = LY + 68
     lh = 25.5
@@ -181,7 +189,6 @@ def build(p):
             A(f'<text x="{bx}" y="{y+6}" font-family="{MONO}" font-size="14.5" xml:space="preserve"><tspan fill="{p["prompt"]}" font-weight="700">&gt; </tspan><tspan fill="{p["muted"]}">_ awaiting input</tspan></text>')
             A(f'<rect x="{bx+152}" y="{y-6}" width="9" height="17" fill="{p["a2"]}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
     A('</g>')
-    A(f'<rect x="{LX}" y="{LY}" width="{LW}" height="{LH}" rx="18" fill="none" stroke="url(#shimmer)" stroke-width="1.2" opacity=".6"/>')
 
     # RIGHT
     A(f'<rect x="{RX}" y="{RY}" width="{RW}" height="{RH}" rx="18" fill="{p["panel"]}" stroke="{p["border"]}"/>')
@@ -191,7 +198,16 @@ def build(p):
     A(f'<text x="{cx0}" y="{ty}" font-family="{MONO}" font-size="18" font-weight="700" fill="{p["prompt"]}">&gt;</text>')
     for i, ph in enumerate(PHRASES):
         A(f'<g clip-path="url(#type{i})"><text x="{tx0}" y="{ty}" font-family="{MONO}" font-size="18" font-weight="600" fill="url(#accent)" xml:space="preserve">{esc(ph)}</text></g>')
-    A(f'<rect x="{cx0+13}" y="{ty-16}" width="10" height="19" fill="{p["a2"]}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
+    xs, kts = [], []
+    for i, ph in enumerate(PHRASES):
+        end_x = tx0 + round(len(ph) * 10.6) + 4
+        t0 = i * slot
+        xs += [f"{tx0-2}", f"{end_x}", f"{end_x}"]
+        kts += [f"{round(t0/cycle,4)}", f"{round((t0+1.6)/cycle,4)}", f"{round((t0+slot-.06)/cycle,4)}"]
+    xs.append(f"{tx0-2}"); kts.append("1")
+    A(f'''<rect y="{ty-16}" width="11" height="21" fill="{p["a2"]}">
+      <animate attributeName="x" dur="{cycle}s" repeatCount="indefinite" calcMode="linear" keyTimes="{";".join(kts)}" values="{";".join(xs)}"/>
+      <animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1.05s" repeatCount="indefinite"/></rect>''')
     r1 = ty + 44
     icon(A, p, "pin", cx0, r1 - 13, 15)
     A(f'<text x="{cx0+22}" y="{r1}" font-family="{SANS}" font-size="16" fill="{p["text"]}">Wilsonville, OR · Remote US</text>')
@@ -226,10 +242,10 @@ def build(p):
     A(f'<a href="https://linkedin.com/in/nick-ghenov" target="_blank"><g filter="url(#tinyGlow)">')
     icon(A, p, "linkedin", cx0 + 180, fy - 8, 18, p['muted'])
     A(f'<text x="{cx0+206}" y="{fy+6}" font-family="{SANS}" font-size="14.5" font-weight="600" fill="{p["text"]}">in/nick-ghenov</text></g></a>')
-    A(f'<rect x="{RX}" y="{RY}" width="{RW}" height="{RH}" rx="18" fill="none" stroke="url(#shimmer)" stroke-width="1.2" opacity=".6"/>')
 
-    A(f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="23" fill="none" stroke="{p["border"]}" stroke-width="1.5"/>')
-    A(f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="23" fill="none" stroke="url(#shimmer)" stroke-width="1.5" opacity=".8"/>')
+    A(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="23" fill="none" stroke="{p["border"]}" stroke-width="1"/>')
+    A(f'''<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="23" fill="none" stroke="url(#borderShimmer)" stroke-width="2" stroke-linecap="round" stroke-dasharray="300 3216" opacity="0.9">
+      <animate attributeName="stroke-dashoffset" from="3516" to="0" dur="9s" repeatCount="indefinite"/></rect>''')
     A('</g></svg>')
     return "\n".join(s)
 
