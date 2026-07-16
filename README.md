@@ -1,4 +1,15 @@
-# Hi, I'm Nick
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/light.svg">
+  <img alt="Nicolai Ghenov — AI Engineer (Agentic Systems)" src="assets/dark.svg" width="100%">
+</picture>
+
+<p align="center">
+  <a href="https://github.com/GhenovNik"><img src="https://img.shields.io/badge/GitHub-0D1117?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+  <a href="https://www.linkedin.com/in/nick-ghenov"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:nickg.rundev@gmail.com"><img src="https://img.shields.io/badge/Email-22D3EE?style=for-the-badge&logo=gmail&logoColor=0D1117" alt="Email"></a>
+  <a href="https://clickmoji-shop.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-10B981?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"></a>
+</p>
 
 I build agentic AI systems end to end: find where a workflow actually breaks, build the automation that fixes it, and prove it keeps working.
 
