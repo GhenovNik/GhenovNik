@@ -25,7 +25,7 @@ LIGHT = dict(
 )
 
 BOOT = [
-    ("cmd",  "$ ssh ghenov@agent-007"),
+    ("cmd",  "$ ssh ghenov@agency-007"),
     ("out",  "> booting orchestrator..."),
     ("hdr",  "agents"),
     ("ok",   "7 roles · 34 skills"),
@@ -154,7 +154,7 @@ def build(p):
 
     # LEFT: boot-log
     A(f'<rect x="{LX}" y="{LY}" width="{LW}" height="{LH}" rx="18" fill="{p["panel"]}" stroke="{p["border"]}"/>')
-    titlebar(A, p, LX, LY, LW, "ghenov@agent-007: ~ — zsh")
+    titlebar(A, p, LX, LY, LW, "ghenov@agency-007: ~ — zsh")
     A('<g clip-path="url(#leftClip)">')
     A(f'<rect x="{LX}" width="{LW}" height="46" fill="url(#scanGrad)" opacity="0.6"><animate attributeName="y" values="{LY+2};{LY+LH-48};{LY+2}" dur="5s" repeatCount="indefinite"/></rect>')
     bx = LX + 30
@@ -215,7 +215,7 @@ def build(p):
     A(f'<text x="{cx0+292}" y="{r1}" font-family="{SANS}" font-size="16" fill="{p["text"]}">Law degree → fullstack → AI</text>')
     r2 = r1 + 33
     icon(A, p, "target", cx0, r2 - 13, 15)
-    A(f'<text x="{cx0+22}" y="{r2}" font-family="{SANS}" font-size="16"><tspan fill="{p["text"]}">Current focus: </tspan><tspan fill="{p["ok"]}" font-weight="700">AGENT 007 — multi-agent orchestration</tspan></text>')
+    A(f'<text x="{cx0+22}" y="{r2}" font-family="{SANS}" font-size="16"><tspan fill="{p["text"]}">Current focus: </tspan><tspan fill="{p["ok"]}" font-weight="700">Agency 007 — multi-agent orchestration</tspan></text>')
     r3 = r2 + 33
     icon(A, p, "mail", cx0, r3 - 13, 15)
     A(f'<text x="{cx0+22}" y="{r3}" font-family="{SANS}" font-size="16" fill="{p["muted"]}">nickg.rundev@gmail.com</text>')

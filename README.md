@@ -19,7 +19,7 @@
 
 AI engineer specializing in agentic systems: multi-agent orchestration, MCP integrations, and human-in-the-loop automation — built and operated end to end.
 
-- 🎯 **Focus:** AGENT 007 — multi-agent orchestration platform (Claude + Codex backends)
+- 🎯 **Focus:** Agency 007 — multi-agent orchestration platform (Claude + Codex backends)
 - 🎓 **Education:** Law degree → fullstack program (2 CRM products) → AI
 - 📍 **Based in:** Wilsonville, OR · open to Remote US
 - ✉️ **Email:** [nickg.rundev@gmail.com](mailto:nickg.rundev@gmail.com)
@@ -59,7 +59,7 @@ AI engineer specializing in agentic systems: multi-agent orchestration, MCP inte
 
 ## What I'm working on
 
-**AGENT 007 — multi-agent orchestration platform** *(private, access on request)*
+**Agency 007 — multi-agent orchestration platform** *(private, access on request)*
 A Telegram-operated AI engineering team: 7 worker roles, 34 modular skills, custom MCP servers, a human-in-the-loop safety kernel, and hybrid RAG guarded by a gold-set evaluation gate. 331+ tasks tracked in Linear, 214 review-accepted in two months.
 
 **Trade Agent AI — trading system with a human-controlled decision path** *(private, access on request)*
