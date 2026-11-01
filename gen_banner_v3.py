@@ -3,7 +3,7 @@
 import html, random
 from pathlib import Path
 
-OUT = Path("/Users/ghenovnik/Projects/github-profile")
+OUT = Path(__file__).resolve().parent / "assets"
 OUT.mkdir(exist_ok=True)
 W, H = 1180, 610
 
