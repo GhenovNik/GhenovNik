@@ -28,11 +28,11 @@ BOOT = [
     ("cmd",  "$ ssh ghenov@agency-007"),
     ("out",  "> booting orchestrator..."),
     ("hdr",  "agents"),
-    ("ok",   "7 roles · 34 skills"),
+    ("ok",   "7 roles · modular skills"),
     ("ok",   "planner · implementer · reviewer"),
     ("hdr",  "ai"),
-    ("ok",   "claude.connect()"),
-    ("ok",   "codex.spawn()"),
+    ("ok",   "models.route()"),
+    ("ok",   "workers.spawn()"),
     ("ok",   "mcp.tools: kb · status"),
     ("hdr",  "memory"),
     ("ok",   "hybrid RAG · 1000+ docs"),
@@ -215,7 +215,7 @@ def build(p):
     A(f'<text x="{cx0+292}" y="{r1}" font-family="{SANS}" font-size="16" fill="{p["text"]}">Law degree → fullstack → AI</text>')
     r2 = r1 + 33
     icon(A, p, "target", cx0, r2 - 13, 15)
-    A(f'<text x="{cx0+22}" y="{r2}" font-family="{SANS}" font-size="16"><tspan fill="{p["text"]}">Current focus: </tspan><tspan fill="{p["ok"]}" font-weight="700">Agency 007 — multi-agent orchestration</tspan></text>')
+    A(f'<text x="{cx0+22}" y="{r2}" font-family="{SANS}" font-size="16"><tspan fill="{p["text"]}">Current focus: </tspan><tspan fill="{p["ok"]}" font-weight="700">Dev Harness — multi-agent dev pipeline</tspan></text>')
     r3 = r2 + 33
     icon(A, p, "mail", cx0, r3 - 13, 15)
     A(f'<text x="{cx0+22}" y="{r3}" font-family="{SANS}" font-size="16" fill="{p["muted"]}">nickg.rundev@gmail.com</text>')

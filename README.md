@@ -7,9 +7,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/dark.svg?v=4">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/light.svg?v=4">
-    <img alt="Nicolai Ghenov — AI Engineer (Agentic Systems)" src="./assets/dark.svg?v=4" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dark.svg?v=5">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/light.svg?v=5">
+    <img alt="Nicolai Ghenov — AI Engineer (Agentic Systems)" src="./assets/dark.svg?v=5" width="100%">
   </picture>
 </p>
 
@@ -17,9 +17,9 @@
 
 ## 👋 About
 
-AI engineer specializing in agentic systems: multi-agent orchestration, MCP integrations, and human-in-the-loop automation — built and operated end to end.
+AI engineer specializing in agentic systems: multi-agent orchestration, guardrails, evaluation, and human-in-the-loop automation — built and operated end to end.
 
-- 🎯 **Focus:** Agency 007 — multi-agent orchestration platform (Claude + Codex backends)
+- 🎯 **Focus:** Dev Harness — a pipeline where AI agents write the code and nothing ships on an agent's word
 - 🎓 **Education:** Law degree → fullstack program (2 CRM products) → AI
 - 📍 **Based in:** Wilsonville, OR · open to Remote US
 - ✉️ **Email:** [nickg.rundev@gmail.com](mailto:nickg.rundev@gmail.com)
@@ -30,8 +30,8 @@ AI engineer specializing in agentic systems: multi-agent orchestration, MCP inte
 ## 🛠️ Tech Stack
 
 **AI / Agents**
-![Claude](https://img.shields.io/badge/Claude-D97757?style=flat&logo=claude&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat&logo=openai&logoColor=white)
+![Multi-Agent Systems](https://img.shields.io/badge/Multi--Agent_Systems-D97757?style=flat)
+![Guardrails](https://img.shields.io/badge/Guardrails-412991?style=flat)
 ![MCP](https://img.shields.io/badge/MCP-D97757?style=flat)
 ![RAG](https://img.shields.io/badge/Hybrid_RAG-10B981?style=flat)
 ![LLM Evaluation](https://img.shields.io/badge/LLM_Evaluation-7C3AED?style=flat)
@@ -59,23 +59,23 @@ AI engineer specializing in agentic systems: multi-agent orchestration, MCP inte
 
 ## What I'm working on
 
+**Dev Harness — a development pipeline where AI agents write the code and nothing ships on an agent's word** *(private, access on request)*
+Coding agents from several vendors plan, implement, and review changes to my projects. A team-lead agent writes a testable spec, a different model implements it, an independent reviewer issues a verdict on the exact commit, and merge and rollout happen only behind machine-checked gates with rollback. Process rules are enforced by command hooks in code, not by prompts. 1,800+ engineering tasks tracked across my projects.
+
 **Agency 007 — multi-agent orchestration platform** *(private, access on request)*
-A Telegram-operated AI engineering team: 7 worker roles, 34 modular skills, custom MCP servers, a human-in-the-loop safety kernel, and hybrid RAG guarded by a gold-set evaluation gate. 331+ tasks tracked in Linear, 214 review-accepted in two months.
+A Telegram-operated AI engineering team: 7 worker roles, modular skills, custom MCP servers, a human-in-the-loop safety kernel, and hybrid RAG guarded by a gold-set evaluation gate.
 
 **Trade Agent AI — trading system with a human-controlled decision path** *(private, access on request)*
-US equities on a live brokerage account. A deterministic engine owns every order; AI does the research and never touches the money.
+US equities, connected to a real brokerage account and run paper-first. A deterministic engine owns every order; AI does the research and never touches the money.
+
+**PreFlight — a pre-flight check for data migrations** *(MVP, private, access on request)*
+Compares two accounting exports, before and after a migration, and reports the record-level differences that the totals do not show. One rule for AI: the model proposes, code verifies, a human confirms. Ships with an evaluation harness built on generated companies with known answers.
 
 **[Clickmoji Shop](https://github.com/GhenovNik/clickmoji-shop) — emoji-first shopping list with AI image generation** *(public)*
-Production app on Vercel: versioned prompts under contract tests, rate-limited generation, full CI with Playwright E2E. [Try it live](https://clickmoji-shop.vercel.app).
+Every product is an emoji, and AI generates one when the standard set has none. Versioned prompts under contract tests, spending limits on generation, full CI with Playwright E2E. [Try it live](https://clickmoji-shop.vercel.app).
 
 **Estimate Risk Review Layer — AI solution discovery case study**
 Self-initiated discovery at a commercial roofing contractor: field interviews, bottleneck mapping, feasibility research, and a human-in-the-loop solution design.
-
-## How I work
-
-Architecture first: decompose the problem, define the contracts, then write the code. Human-in-the-loop wherever consequences are real. Evaluation as infrastructure, not an afterthought.
-
----
 
 ## How I work
 
