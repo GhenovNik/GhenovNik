@@ -25,20 +25,20 @@ LIGHT = dict(
 )
 
 BOOT = [
-    ("cmd",  "$ ssh ghenov@agency-007"),
-    ("out",  "> booting orchestrator..."),
+    ("cmd",  "$ ssh ghenov@dev-harness"),
+    ("out",  "> starting pipeline..."),
     ("hdr",  "agents"),
-    ("ok",   "7 roles · modular skills"),
-    ("ok",   "planner · implementer · reviewer"),
-    ("hdr",  "ai"),
-    ("ok",   "models.route()"),
-    ("ok",   "workers.spawn()"),
-    ("ok",   "mcp.tools: kb · status"),
-    ("hdr",  "memory"),
-    ("ok",   "hybrid RAG · 1000+ docs"),
-    ("ok",   "gold-set eval: green"),
-    ("hdr",  "safety"),
-    ("ok",   "human-in-the-loop"),
+    ("ok",   "lead · implementer · reviewer"),
+    ("ok",   "curator: schedules the work"),
+    ("hdr",  "gates"),
+    ("ok",   "spec: testable criteria"),
+    ("ok",   "checks: bound to commit"),
+    ("ok",   "review: verdict on exact head"),
+    ("hdr",  "guardrails"),
+    ("ok",   "hooks: rules live in code"),
+    ("ok",   "human approves what matters"),
+    ("hdr",  "rollout"),
+    ("ok",   "smoke check · rollback"),
     ("bar",  "deploy"),
     ("status", "status: ONLINE"),
     ("tail", "python · typescript · agents"),
@@ -47,8 +47,8 @@ BOOT = [
 
 PHRASES = [
     "AI Engineer (Agentic Systems)",
-    "Multi-Agent Orchestrator Builder",
-    "MCP Server Designer",
+    "Multi-Agent Dev Pipeline Builder",
+    "Guardrails in Code, Not Prompts",
     "Human-in-the-Loop Automation",
 ]
 
@@ -154,7 +154,7 @@ def build(p):
 
     # LEFT: boot-log
     A(f'<rect x="{LX}" y="{LY}" width="{LW}" height="{LH}" rx="18" fill="{p["panel"]}" stroke="{p["border"]}"/>')
-    titlebar(A, p, LX, LY, LW, "ghenov@agency-007: ~ — zsh")
+    titlebar(A, p, LX, LY, LW, "ghenov@dev-harness: ~ — zsh")
     A('<g clip-path="url(#leftClip)">')
     A(f'<rect x="{LX}" width="{LW}" height="46" fill="url(#scanGrad)" opacity="0.6"><animate attributeName="y" values="{LY+2};{LY+LH-48};{LY+2}" dur="5s" repeatCount="indefinite"/></rect>')
     bx = LX + 30
